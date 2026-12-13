@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aprende Blender desde cero con explicaciones, actividades y un cuestionario interactivo.">
+  <title>Blender desde cero | Aprende 3D</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Blender desde cero, inicio"><span class="brand-mark">B</span><span>BLENDER<span class="brand-light">/DESDE CERO</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#diagnostico">Mi nivel inicial</a>
+      <a href="#introduccion">Aprender</a>
+      <a href="#interfaz">Interfaz</a>
+      <a href="#modos">Modos</a>
+      <a href="#laboratorio">Laboratorio 3D</a>
+      <a href="#herramientas">Herramientas</a>
+      <a href="#modificadores">Modificadores</a>
+      <a href="#actividades">Practicar</a>
+      <a class="nav-quiz" href="#cuestionario">Evaluación ↗</a>
+      <a href="#resultados">Resultados</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <span class="eyebrow"><span class="pulse"></span> GUÍA INTERACTIVA PARA PRINCIPIANTES</span>
+        <h1>Tu primer paso<br>al mundo <em>3D.</em></h1>
+        <p>Descubre Blender desde cero: conoce su interfaz, aprende a modelar objetos y experimenta con herramientas y modificadores.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#diagnostico">Comenzar diagnóstico <span>↗</span></a>
+          <a class="button button-ghost" href="#introduccion">Explorar contenidos</a>
+        </div>
+        <div class="hero-meta"><span>01 — DIAGNOSTICA</span><span>02 — APRENDE Y PRACTICA</span><span>03 — EVALÚA</span><span>04 — REVISA RESULTADOS</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustración decorativa de una escena tridimensional">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="cube-scene"><div class="cube"><i></i><b></b><span></span></div><div class="floor-grid"></div></div>
+        <div class="float-tag tag-top">3D / CREATIVIDAD</div><div class="float-tag tag-bottom">MODELAR · EDITAR · CREAR</div>
+      </div>
+      <div class="scroll-note">DESLIZA PARA EXPLORAR <span>↓</span></div>
+    </section>
+
+    <section class="section diagnostic-section" id="diagnostico">
+      <div class="section-kicker">00 / ANTES DE COMENZAR</div>
+      <div class="section-heading"><div><h2>¿Qué tanto sabes de <em>Blender?</em></h2><p class="lead">Responde este diagnóstico inicial. No tiene nota: nos ayuda a conocer tu punto de partida.</p></div><span class="section-index">00</span></div>
+      <div class="diagnostic-intro"><span class="diagnostic-icon">✦</span><div><strong>Tu punto de partida</strong><p>Contesta las 6 preguntas según lo que sabes ahora. Al finalizar verás un resultado inicial que podrás comparar con tu evaluación final.</p></div></div>
+      <form id="diagnosticForm" class="diagnostic-form">
+        <div class="student-data">
+          <div class="student-data-heading">
+            <span class="student-data-icon">✎</span>
+            <div>
+              <strong>Antes de comenzar, identifícate</strong>
+              <p>Estos datos aparecerán en tu informe PDF. Ambos campos son obligatorios.</p>
+            </div>
+          </div>
+          <div class="student-data-fields">
+            <div class="diagnostic-question">
+              <label for="studentName">Nombre y apellido *</label>
+              <input id="studentName" name="studentName" type="text" autocomplete="name" maxlength="80" placeholder="Ej. María López" required>
+            </div>
+            <div class="diagnostic-question">
+              <label for="studentCourse">Curso y paralelo *</label>
+              <input id="studentCourse" name="studentCourse" type="text" maxlength="50" placeholder="Ej. Tercero BGU A" required>
+            </div>
+          </div>
+          <p class="student-data-privacy">Tus datos se utilizan únicamente para generar el informe en este dispositivo.</p>
+        </div>
+        <div class="diagnostic-question"><label for="diag1">1. ¿Has utilizado Blender anteriormente?</label><select id="diag1" required><option value="">Selecciona una respuesta</option><option value="2">Sí, lo he utilizado varias veces</option><option value="1">Lo he abierto o probado alguna vez</option><option value="0">No, nunca lo he utilizado</option></select></div>
+        <div class="diagnostic-question"><label for="diag2">2. ¿Qué es Blender?</label><select id="diag2" required><option value="">Selecciona una respuesta</option><option value="0">Un editor de documentos</option><option value="1">Un programa para dibujar en 2D</option><option value="2">Un programa de creación y modelado 3D</option></select></div>
+        <div class="diagnostic-question"><label for="diag3">3. ¿Reconoces la diferencia entre Modo Objeto y Modo Edición?</label><select id="diag3" required><option value="">Selecciona una respuesta</option><option value="2">Sí, conozco la diferencia</option><option value="1">Tengo una idea, pero no estoy seguro/a</option><option value="0">No conozco la diferencia</option></select></div>
+        <div class="diagnostic-question"><label for="diag4">4. ¿Qué componentes forman una malla básica?</label><select id="diag4" required><option value="">Selecciona una respuesta</option><option value="0">Cámara, luz y material</option><option value="2">Vértices, aristas y caras</option><option value="0">Capas, páginas y marcos</option></select></div>
+        <div class="diagnostic-question"><label for="diag5">5. ¿Qué acción realiza la tecla G en Blender?</label><select id="diag5" required><option value="">Selecciona una respuesta</option><option value="2">Mover</option><option value="0">Rotar</option><option value="0">Escalar</option></select></div>
+        <div class="diagnostic-question"><label for="diag6">6. ¿Has utilizado modificadores como Bevel, Mirror o Solidify?</label><select id="diag6" required><option value="">Selecciona una respuesta</option><option value="2">Sí, sé para qué sirven</option><option value="1">He escuchado sus nombres</option><option value="0">No los conozco</option></select></div>
+        <div class="diagnostic-actions"><button class="button button-primary" type="submit">Ver mi nivel inicial →</button><span>6 preguntas · Sin calificación académica</span></div>
+      </form>
+      <div class="diagnostic-result" id="diagnosticResult" hidden aria-live="polite"><span class="demo-label">TU PUNTO DE PARTIDA</span><strong id="diagnosticScore">0 / 12</strong><p id="diagnosticMessage"></p><a class="text-link" href="#introduccion">Comenzar el recorrido de aprendizaje ↓</a></div>
+    </section>
+
+    <section class="section intro-section" id="introduccion">
+      <div class="section-kicker">01 / CONOCE BLENDER</div>
+      <div class="section-heading"><div><h2>¿Qué es <em>Blender?</em></h2><p class="lead">Una herramienta, muchas posibilidades.</p></div><span class="section-index">01</span></div>
+      <div class="intro-layout">
+        <div class="intro-copy">
+          <p><strong>Blender</strong> es un programa gratuito y de código abierto que permite crear contenido en 3D. Con él puedes construir objetos, personajes, escenarios y animaciones, además de preparar imágenes y videos.</p>
+          <p>Su espacio de trabajo puede parecer complejo al principio, pero se aprende paso a paso. La idea principal es crear una forma básica, modificar su geometría y darle apariencia con materiales, luces y cámara.</p>
+          <a class="text-link" href="https://www.blender.org/" target="_blank" rel="noopener">Conoce el sitio oficial de Blender ↗</a>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card"><span class="feature-icon">◇</span><h3>Modelado 3D</h3><p>Crear y transformar objetos con vértices, aristas y caras.</p></article>
+          <article class="feature-card"><span class="feature-icon">✳</span><h3>Animación</h3><p>Dar movimiento a objetos, cámaras y personajes.</p></article>
+          <article class="feature-card"><span class="feature-icon">◉</span><h3>Materiales</h3><p>Definir colores, brillo, transparencia y texturas.</p></article>
+          <article class="feature-card"><span class="feature-icon">▧</span><h3>Renderizado</h3><p>Generar una imagen o video final de tu escena.</p></article>
+        </div>
+      </div>
+      <div class="note-box"><span>✦</span><p><strong>Consejo:</strong> no necesitas aprender todas las funciones al mismo tiempo. Empieza con formas simples, practica los controles y avanza poco a poco.</p></div>
+    </section>
+
+    <section class="section dark-section" id="interfaz">
+      <div class="section-kicker">02 / PRIMEROS PASOS</div>
+      <div class="section-heading"><div><h2>Conoce la <em>interfaz</em></h2><p class="lead">Las zonas principales que encontrarás al abrir Blender.</p></div><span class="section-index">02</span></div>
+      <div class="interface-layout">
+        <div class="interface-visual">
+          <div class="fake-blender">
+            <div class="fake-top">BLENDER <span>File　 Edit　 Render　 Window　 Help</span></div>
+            <div class="fake-toolbar"><span>▣</span><span>✥</span><span>⌖</span><span>◌</span><span>✎</span></div>
+            <div class="fake-view"><div class="axis x-axis">X</div><div class="axis y-axis">Y</div><div class="demo-cube"><i></i><b></b></div><div class="view-label">3D VIEWPORT</div></div>
+            <div class="fake-outliner"><b>OUTLINER</b><span>▸ Collection</span><span>　▧ Camera</span><span>　◇ Cube</span><span>　☼ Light</span></div>
+            <div class="fake-properties"><b>PROPERTIES</b><span>▣ Tool</span><span>◉ Object</span><span>◇ Modifier</span><span>▤ Material</span></div>
+            <div class="fake-timeline">TIMELINE　　|　 1　 20　 40　 60　 80　 100</div>
+            <span class="callout c1">1</span><span class="callout c2">2</span><span class="callout c3">3</span><span class="callout c4">4</span>
+          </div>
+          <div class="visual-legend"><span><b>1</b> Vista 3D</span><span><b>2</b> Barra de herramientas</span><span><b>3</b> Outliner</span><span><b>4</b> Propiedades</span></div>
+        </div>
+        <div class="interface-list">
+          <article><span>01</span><div><h3>Vista 3D (Viewport)</h3><p>Es el área central donde observas, seleccionas y manipulas los objetos de la escena.</p></div></article>
+          <article><span>02</span><div><h3>Barra de herramientas</h3><p>Contiene herramientas para seleccionar, mover, rotar, escalar y otras acciones.</p></div></article>
+          <article><span>03</span><div><h3>Outliner</h3><p>Muestra la lista de objetos y colecciones de tu proyecto. Permite seleccionarlos y organizarlos.</p></div></article>
+          <article><span>04</span><div><h3>Panel de propiedades</h3><p>Permite cambiar ajustes del objeto, modificadores, materiales, render y más.</p></div></article>
+          <article><span>05</span><div><h3>Línea de tiempo</h3><p>Se utiliza principalmente para controlar fotogramas y animaciones.</p></div></article>
+        </div>
+      </div>
+      <p class="small-disclaimer">Ilustración esquemática para identificar las áreas; la distribución real puede variar según el espacio de trabajo y la versión.</p>
+    </section>
+
+    <section class="section" id="modos">
+      <div class="section-kicker">03 / DOS FORMAS DE TRABAJAR</div>
+      <div class="section-heading"><div><h2>Modo Objeto vs. <em>Modo Edición</em></h2><p class="lead">La diferencia fundamental para empezar a modelar.</p></div><span class="section-index">03</span></div>
+      <div class="mode-cards">
+        <article class="mode-card object-card">
+          <div class="mode-top"><span class="mode-number">A</span><span class="mode-pill">OBJECT MODE</span></div>
+          <div class="mode-illustration object-illustration"><div class="object-cube"></div><span class="selection-outline"></span></div>
+          <h3>Modo Objeto</h3>
+          <p>Trabajas con el objeto completo. Puedes moverlo, rotarlo, cambiar su tamaño, duplicarlo o eliminarlo.</p>
+          <div class="mode-example"><b>Ejemplo:</b> mover un cubo entero hacia la derecha.</div>
+        </article>
+        <article class="mode-card edit-card">
+          <div class="mode-top"><span class="mode-number">B</span><span class="mode-pill">EDIT MODE</span></div>
+          <div class="mode-illustration edit-illustration"><div class="mesh-cube"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <h3>Modo Edición</h3>
+          <p>Modificas la geometría interna de la malla: sus vértices, aristas y caras.</p>
+          <div class="mode-example"><b>Ejemplo:</b> seleccionar una cara del cubo y extruirla.</div>
+        </article>
+      </div>
+      <div class="switch-demo">
+        <div><span class="demo-label">PRUÉBALO</span><h3>Cambia de modo</h3><p>Selecciona un modo para ver qué tipo de trabajo realizas en él.</p></div>
+        <div class="mode-switcher"><button class="mode-button active" data-mode="object">Modo Objeto</button><button class="mode-button" data-mode="edit">Modo Edición</button></div>
+        <div class="switch-result" id="modeResult"><span class="result-symbol">▣</span><div><strong>Objeto completo seleccionado</strong><p>En este modo puedes transformar el objeto como una sola unidad.</p></div></div>
+        <p class="shortcut-hint">Atajo habitual: <kbd>Tab</kbd> alterna entre Modo Objeto y Modo Edición cuando hay un objeto compatible seleccionado.</p>
+      </div>
+      <div class="mesh-basics">
+        <h3>En Modo Edición, conoce los 3 componentes de una malla</h3>
+        <div class="mesh-parts">
+          <div><span class="part-icon vertex-icon">•</span><b>Vértice</b><p>Un punto de la geometría.</p></div>
+          <div><span class="part-icon edge-icon">／</span><b>Arista</b><p>Una línea que une dos vértices.</p></div>
+          <div><span class="part-icon face-icon">⬠</span><b>Cara</b><p>Una superficie delimitada por aristas.</p></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section lab-section" id="laboratorio">
+      <div class="section-kicker">04 / LABORATORIO 3D INTERACTIVO</div>
+      <div class="section-heading">
+        <div><h2>Explora y transforma un <em>objeto 3D</em></h2><p class="lead">No solo leas: manipula una escena, cambia la perspectiva y observa cómo responde el modelo.</p></div>
+        <span class="section-index">04</span>
+      </div>
+
+      <div class="lab-layout">
+        <div class="lab-view-panel">
+          <div class="lab-toolbar">
+            <span class="lab-live"><i></i> VISTA 3D EN VIVO</span>
+            <span id="labObjectName">Cubo · Modo Objeto</span>
+          </div>
+          <div id="blenderViewport" class="blender-viewport" aria-label="Visor 3D interactivo. Arrastra para girar la vista y usa la rueda para acercar o alejar.">
+            <div class="viewport-loading" id="viewportLoading">Preparando escena 3D…</div>
+            <div class="viewport-fallback" id="viewportFallback" hidden>
+              <div class="fallback-cube"><span></span><i></i><b></b></div>
+              <strong>Vista previa 3D</strong>
+              <p>El visor gráfico autónomo está disponible en esta página. Arrastra para girar y utiliza la rueda para acercar o alejar.</p>
+            </div>
+            <div class="viewport-hint">ARRASTRA PARA ORBITAR · RUEDA PARA ZOOM</div>
+          </div>
+          <div class="view-presets">
+            <span>CAMBIAR PERSPECTIVA</span>
+            <div class="view-buttons">
+              <button type="button" data-view="front">Frontal</button>
+              <button type="button" data-view="side">Lateral</button>
+              <button type="button" data-view="top">Superior</button>
+              <button type="button" data-view="iso" class="active">Isométrica</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lab-controls">
+          <div class="lab-control-block">
+            <span class="control-kicker">01 / OBJETO</span>
+            <label for="labGeometry">Geometría inicial</label>
+            <select id="labGeometry">
+              <option value="cube">Cubo</option>
+              <option value="sphere">Esfera</option>
+              <option value="cylinder">Cilindro</option>
+              <option value="torus">Toro (anillo)</option>
+              <option value="cone">Cono</option>
+            </select>
+            <label for="labColor">Color del material</label>
+            <div class="color-control"><input id="labColor" type="color" value="#8878ed"><span>Personaliza la apariencia</span></div>
+          </div>
+
+          <div class="lab-control-block">
+            <span class="control-kicker">02 / TRANSFORMAR</span>
+            <div class="transform-tabs" role="group" aria-label="Tipo de transformación">
+              <button type="button" class="active" data-transform="position">Mover</button>
+              <button type="button" data-transform="rotation">Rotar</button>
+              <button type="button" data-transform="scale">Escalar</button>
+            </div>
+            <div class="axis-control"><label for="labX">Eje X <output id="labXValue">0</output></label><input id="labX" type="range" min="-2" max="2" step="0.1" value="0"></div>
+            <div class="axis-control"><label for="labY">Eje Y <output id="labYValue">0</output></label><input id="labY" type="range" min="-2" max="2" step="0.1" value="0"></div>
+            <div class="axis-control"><label for="labZ">Eje Z <output id="labZValue">0</output></label><input id="labZ" type="range" min="-2" max="2" step="0.1" value="0"></div>
+            <p class="control-help" id="transformHelp">Desplaza el objeto en los ejes X, Y y Z.</p>
+            <button type="button" class="lab-reset" id="resetTransform">↺ Restablecer transformación</button>
+          </div>
+
+          <div class="lab-control-block">
+            <span class="control-kicker">03 / VISUALIZACIÓN</span>
+            <label class="toggle-row"><input type="checkbox" id="labWireframe"> Mostrar estructura de alambre</label>
+            <label class="toggle-row"><input type="checkbox" id="labAxes" checked> Mostrar ejes X, Y, Z</label>
+            <label class="toggle-row"><input type="checkbox" id="labVertices"> Resaltar vértices (modo edición)</label>
+          </div>
+
+          <div class="lab-control-block modifier-lab">
+            <span class="control-kicker">04 / MODIFICADOR SIMULADO</span>
+            <label for="labModifier">Prueba un efecto</label>
+            <select id="labModifier">
+              <option value="none">Sin modificador</option>
+              <option value="subdivision">Subdivision · Suavizar</option>
+              <option value="wire">Wireframe · Ver estructura</option>
+              <option value="array">Array · Crear copias</option>
+              <option value="solidify">Solidify · Dar grosor (visual)</option>
+            </select>
+            <p class="control-help" id="modifierDescription">El objeto conserva su geometría original.</p>
+          </div>
+        </aside>
+      </div>
+      <div class="lab-learning"><span>✦</span><p><strong>Aprende como en Blender:</strong> la vista frontal, lateral y superior son vistas ortográficas. La vista isométrica permite apreciar varias caras al mismo tiempo. En el visor puedes orbitar libremente con el mouse.</p></div>
+    </section>
+
+    <section class="section tools-section" id="herramientas">
+      <div class="section-kicker">04 / HERRAMIENTAS FUNDAMENTALES</div>
+      <div class="section-heading"><div><h2>Transforma tus <em>objetos</em></h2><p class="lead">Estas herramientas son la base del trabajo en 3D.</p></div><span class="section-index">04</span></div>
+      <div class="tool-grid">
+        <article class="tool-card"><span class="tool-key">G</span><div><h3>Mover (Move)</h3><p>Desplaza un objeto o componente por los ejes X, Y y Z.</p><span class="tool-tip">G → mover · G + X/Y/Z → restringir eje</span></div></article>
+        <article class="tool-card"><span class="tool-key">R</span><div><h3>Rotar (Rotate)</h3><p>Gira el objeto o componente seleccionado.</p><span class="tool-tip">R → rotar · R + X/Y/Z → restringir eje</span></div></article>
+        <article class="tool-card"><span class="tool-key">S</span><div><h3>Escalar (Scale)</h3><p>Aumenta o reduce el tamaño.</p><span class="tool-tip">S → escalar · S + X/Y/Z → un eje</span></div></article>
+        <article class="tool-card"><span class="tool-key">E</span><div><h3>Extruir (Extrude)</h3><p>Extiende una región, cara o arista y crea geometría nueva.</p><span class="tool-tip">E → extruir en Modo Edición</span></div></article>
+        <article class="tool-card"><span class="tool-key">I</span><div><h3>Inset Faces</h3><p>Crea un borde interior dentro de una cara seleccionada.</p><span class="tool-tip">I → insertar caras en Modo Edición</span></div></article>
+        <article class="tool-card"><span class="tool-key">Ctrl + R</span><div><h3>Loop Cut</h3><p>Añade un corte o bucle de aristas a una malla.</p><span class="tool-tip">Ctrl + R → corte de bucle</span></div></article>
+        <article class="tool-card"><span class="tool-key">X</span><div><h3>Eliminar (Delete)</h3><p>Abre las opciones para borrar objetos o componentes seleccionados.</p><span class="tool-tip">X → menú de eliminación</span></div></article>
+        <article class="tool-card"><span class="tool-key">Shift + D</span><div><h3>Duplicar (Duplicate)</h3><p>Crea una copia del objeto o selección.</p><span class="tool-tip">Shift + D → duplicar</span></div></article>
+      </div>
+      <div class="axis-panel"><div><span class="demo-label">SISTEMA DE EJES</span><h3>¿Cómo se orienta el espacio 3D?</h3><p>Los ejes ayudan a ubicar y transformar los objetos en el espacio.</p></div><div class="axis-graphic"><span class="axis-line axis-x">X</span><span class="axis-line axis-y">Y</span><span class="axis-line axis-z">Z</span><span class="axis-origin"></span></div><div class="axis-labels"><span><i class="dot-x"></i> X: izquierda / derecha</span><span><i class="dot-y"></i> Y: adelante / atrás</span><span><i class="dot-z"></i> Z: arriba / abajo</span></div></div>
+    </section>
+
+    <section class="section dark-section modifier-section" id="modificadores">
+      <div class="section-kicker">05 / MODIFICADORES — GENERATE</div>
+      <div class="section-heading"><div><h2>Modificadores: cambia la forma <em>sin empezar de nuevo</em></h2><p class="lead">Son operaciones que alteran la apariencia o geometría de un objeto mediante ajustes.</p></div><span class="section-index">05</span></div>
+      <div class="modifier-intro"><p>Los modificadores se encuentran en el <strong>panel de Propiedades</strong>, dentro de la pestaña identificada con una llave inglesa. Se pueden ajustar y, en muchos casos, mantener de forma no destructiva hasta que decidas aplicarlos.</p><div class="modifier-badge">PROPERTIES <span>›</span> MODIFIERS <span>›</span> ADD MODIFIER</div></div>
+      <h3 class="subheading">La categoría Generate (Generar)</h3>
+      <p class="section-explain">Incluye modificadores que generan, agregan o modifican geometría. Estos son algunos de los más útiles para principiantes:</p>
+      <div class="modifier-grid">
+        <article class="modifier-card"><div class="modifier-art bevel-art"><span></span></div><div class="modifier-content"><span class="modifier-type">SUAVIZAR BORDES</span><h3>Bevel</h3><p>Redondea o bisela las esquinas y aristas para evitar bordes perfectamente afilados.</p><button class="learn-more" data-info="bevel">Ver ejemplo <span>＋</span></button></div></article>
+        <article class="modifier-card"><div class="modifier-art mirror-art"><span></span></div><div class="modifier-content"><span class="modifier-type">SIMETRÍA</span><h3>Mirror</h3><p>Reproduce la geometría de un lado al otro usando un eje como referencia.</p><button class="learn-more" data-info="mirror">Ver ejemplo <span>＋</span></button></div></article>
+        <article class="modifier-card"><div class="modifier-art solidify-art"><span></span></div><div class="modifier-content"><span class="modifier-type">DAR ESPESOR</span><h3>Solidify</h3><p>Añade grosor a superficies que inicialmente son planas o no tienen volumen.</p><button class="learn-more" data-info="solidify">Ver ejemplo <span>＋</span></button></div></article>
+        <article class="modifier-card"><div class="modifier-art subd-art"><span></span></div><div class="modifier-content"><span class="modifier-type">SUAVIZAR SUPERFICIE</span><h3>Subdivision Surface</h3><p>Divide y suaviza la malla para obtener superficies más redondeadas.</p><button class="learn-more" data-info="subdivision">Ver ejemplo <span>＋</span></button></div></article>
+        <article class="modifier-card"><div class="modifier-art array-art"><span></span></div><div class="modifier-content"><span class="modifier-type">CREAR REPETICIONES</span><h3>Array</h3><p>Genera copias repetidas de un objeto siguiendo una cantidad y separación definidas.</p><button class="learn-more" data-info="array">Ver ejemplo <span>＋</span></button></div></article>
+        <article class="modifier-card"><div class="modifier-art boolean-art"><span></span></div><div class="modifier-content"><span class="modifier-type">OPERACIONES ENTRE MALLAS</span><h3>Boolean</h3><p>Combina, resta o conserva la intersección entre geometrías usando otro objeto.</p><button class="learn-more" data-info="boolean">Ver ejemplo <span>＋</span></button></div></article>
+      </div>
+      <div class="info-modal" id="infoModal" aria-hidden="true"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Cerrar">×</button><span class="demo-label">EJEMPLO DE USO</span><h3 id="modalTitle">Modificador</h3><p id="modalText"></p><div class="modal-tip" id="modalTip"></div></div></div>
+      <div class="workflow"><h3>¿Cómo agregar un modificador?</h3><ol><li><b>Selecciona</b> el objeto en la Vista 3D.</li><li>Abre <b>Propiedades</b> y entra en la pestaña Modificadores (llave inglesa).</li><li>Haz clic en <b>Add Modifier</b> y elige uno de la categoría Generate.</li><li><b>Ajusta</b> sus valores y observa el resultado en la Vista 3D.</li></ol><p class="note-inline">Importante: el nombre, ubicación y opciones pueden variar ligeramente entre versiones de Blender.</p></div>
+    </section>
+
+    <section class="section activity-section" id="actividades">
+      <div class="section-kicker">06 / APRENDER HACIENDO</div>
+      <div class="section-heading"><div><h2>¡Es tu turno de <em>practicar!</em></h2><p class="lead">Ocho retos: identifica, relaciona, explora una malla y construye un modelo paso a paso.</p></div><span class="section-index">06</span></div>
+
+      <div class="activity-grid">
+        <article class="activity-card">
+          <div class="activity-head"><span class="activity-number">RETO 01</span><span class="activity-level">IDENTIFICAR · ELECCIÓN</span></div>
+          <h3>¿Qué herramienta necesitas?</h3>
+          <p>Tienes un cubo seleccionado y quieres hacerlo más grande sin cambiar su posición. ¿Qué herramienta usarías?</p>
+          <div class="activity-options" id="activityOne">
+            <button data-answer="move">Mover (G)</button><button data-answer="rotate">Rotar (R)</button><button data-answer="scale">Escalar (S)</button><button data-answer="extrude">Extruir (E)</button>
+          </div>
+          <div class="activity-feedback" id="activityOneFeedback" aria-live="polite"></div>
+        </article>
+
+        <article class="activity-card">
+          <div class="activity-head"><span class="activity-number">RETO 02</span><span class="activity-level">CLASIFICAR · RELACIONAR</span></div>
+          <h3>¿En qué modo trabajarías?</h3>
+          <p>Relaciona cada tarea con el modo adecuado de Blender.</p>
+          <div class="matching-list">
+            <label for="taskOne">Mover un objeto completo</label><select id="taskOne"><option value="">Selecciona...</option><option value="object">Modo Objeto</option><option value="edit">Modo Edición</option></select>
+            <label for="taskTwo">Seleccionar solo una cara</label><select id="taskTwo"><option value="">Selecciona...</option><option value="object">Modo Objeto</option><option value="edit">Modo Edición</option></select>
+            <label for="taskThree">Cambiar la posición de un vértice</label><select id="taskThree"><option value="">Selecciona...</option><option value="object">Modo Objeto</option><option value="edit">Modo Edición</option></select>
+          </div>
+          <button class="button button-primary check-match" id="checkMatch">Comprobar</button>
+          <div class="activity-feedback" id="activityTwoFeedback" aria-live="polite"></div>
+        </article>
+
+        <article class="activity-card">
+          <div class="activity-head"><span class="activity-number">RETO 03</span><span class="activity-level">ASOCIAR · ATAJOS</span></div>
+          <h3>Une cada atajo con su acción</h3>
+          <p>Selecciona la función que corresponde a cada tecla.</p>
+          <div class="matching-list shortcut-match">
+            <label for="shortcutG"><kbd>G</kbd> </label><select id="shortcutG"><option value="">¿Qué hace?</option><option value="move">Mover</option><option value="rotate">Rotar</option><option value="scale">Escalar</option></select>
+            <label for="shortcutR"><kbd>R</kbd></label><select id="shortcutR"><option value="">¿Qué hace?</option><option value="move">Mover</option><option value="rotate">Rotar</option><option value="scale">Escalar</option></select>
+            <label for="shortcutS"><kbd>S</kbd></label><select id="shortcutS"><option value="">¿Qué hace?</option><option value="move">Mover</option><option value="rotate">Rotar</option><option value="scale">Escalar</option></select>
+          </div>
+          <button class="button button-primary" id="checkShortcuts">Comprobar atajos</button>
+          <div class="activity-feedback" id="shortcutFeedback" aria-live="polite"></div>
+        </article>
+
+        <article class="activity-card">
+          <div class="activity-head"><span class="activity-number">RETO 04</span><span class="activity-level">ORDENAR · SECUENCIA</span></div>
+          <h3>Ordena el proceso</h3>
+          <p>Organiza los pasos para añadir un modificador a un objeto. Elige el número de orden para cada paso.</p>
+          <div class="order-list">
+            <label> <span>Seleccionar el objeto en la Vista 3D</span><select id="orderA"><option value="">Orden...</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+            <label> <span>Abrir la pestaña Modificadores</span><select id="orderB"><option value="">Orden...</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+            <label> <span>Hacer clic en Add Modifier</span><select id="orderC"><option value="">Orden...</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+            <label> <span>Elegir y ajustar el modificador</span><select id="orderD"><option value="">Orden...</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+          </div>
+          <button class="button button-primary" id="checkOrder">Verificar orden</button>
+          <div class="activity-feedback" id="orderFeedback" aria-live="polite"></div>
+        </article>
+
+        <article class="activity-card">
+          <div class="activity-head"><span class="activity-number">RETO 05</span><span class="activity-level">RESOLVER · MODIFICADORES</span></div>
+          <h3>¿Qué modificador elegirías?</h3>
+          <p>Quieres crear una copia simétrica de la mitad de un modelo. ¿Cuál es el modificador indicado?</p>
+          <div class="activity-options modifier-options" id="modifierChallenge">
+            <button data-answer="bevel">Bevel</button><button data-answer="mirror">Mirror</button><button data-answer="array">Array</button><button data-answer="solidify">Solidify</button>
+          </div>
+          <div class="activity-feedback" id="modifierFeedback" aria-live="polite"></div>
+        </article>
+
+        <article class="activity-card">
+          <div class="activity-head"><span class="activity-number">RETO 06</span><span class="activity-level">RECONOCER · MALLA 3D</span></div>
+          <h3>Identifica los componentes</h3>
+          <p>Completa cada definición con el componente correcto de una malla.</p>
+          <div class="matching-list mesh-match">
+            <label for="meshVertex">Un punto de la geometría</label><select id="meshVertex"><option value="">Selecciona...</option><option value="vertex">Vértice</option><option value="edge">Arista</option><option value="face">Cara</option></select>
+            <label for="meshEdge">Una línea que une dos vértices</label><select id="meshEdge"><option value="">Selecciona...</option><option value="vertex">Vértice</option><option value="edge">Arista</option><option value="face">Cara</option></select>
+            <label for="meshFace">Una superficie delimitada por aristas</label><select id="meshFace"><option value="">Selecciona...</option><option value="vertex">Vértice</option><option value="edge">Arista</option><option value="face">Cara</option></select>
+          </div>
+          <button class="button button-primary" id="checkMesh">Comprobar componentes</button>
+          <div class="activity-feedback" id="meshFeedback" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <article class="activity-card visual-activity-card">
+        <div class="activity-head"><span class="activity-number">RETO 07</span><span class="activity-level">EXPLORAR · INTERACCIÓN GRÁFICA</span></div>
+        <h3>Encuentra los componentes de la malla</h3>
+        <p>Sigue la indicación y haz clic directamente en cualquier vértice, arista o cara visible del cubo. Para identificar la cara, puedes elegir la frontal, lateral o superior.</p>
+        <div class="mesh-game">
+          <div class="mesh-game-instructions">
+            <span class="mesh-task-kicker">¿QUÉ DEBES ENCONTRAR?</span>
+            <strong id="meshTaskTitle">1. Encuentra un vértice</strong>
+            <p id="meshToolStatus">Haz clic directamente en uno de los puntos naranjas del cubo.</p>
+            <div class="mesh-task-list" aria-label="Progreso del reto">
+              <span class="mesh-task-item current" data-mesh-step="vertex"><b>1</b> Vértice</span>
+              <span class="mesh-task-item" data-mesh-step="edge"><b>2</b> Arista</span>
+              <span class="mesh-task-item" data-mesh-step="face"><b>3</b> Cara</span>
+            </div>
+          </div>
+          <div class="mesh-diagram-wrap">
+            <svg class="mesh-diagram" viewBox="0 0 440 300" role="img" aria-label="Dibujo de un cubo en perspectiva con vértices, aristas y caras seleccionables">
+              <polygon points="120,85 255,42 350,105 215,150" class="mesh-face-top"/>
+              <polygon points="120,85 215,150 215,270 120,205" class="mesh-face-side"/>
+              <polygon points="215,150 350,105 350,225 215,270" class="mesh-face-front"/>
+              <g class="mesh-lines">
+                <path d="M120 85 L255 42 L350 105 L350 225 L215 270 L120 205 Z M120 85 L215 150 L350 105 M215 150 L215 270" />
+              </g>
+              <g class="mesh-hotspots">
+                <polygon points="120,85 255,42 350,105 215,150" data-component="face" tabindex="0" role="button" aria-label="Cara superior"/>
+                <polygon points="120,85 215,150 215,270 120,205" data-component="face" tabindex="0" role="button" aria-label="Cara lateral"/>
+                <polygon points="215,150 350,105 350,225 215,270" data-component="face" tabindex="0" role="button" aria-label="Cara frontal"/>
+                <path d="M215 150 L350 105" data-component="edge" tabindex="0" role="button" aria-label="Arista"/>
+                <path d="M120 85 L215 150" data-component="edge" tabindex="0" role="button" aria-label="Arista"/>
+                <path d="M215 150 L215 270" data-component="edge" tabindex="0" role="button" aria-label="Arista"/>
+                <circle cx="120" cy="85" r="11" data-component="vertex" tabindex="0" role="button" aria-label="Vértice"/>
+                <circle cx="255" cy="42" r="11" data-component="vertex" tabindex="0" role="button" aria-label="Vértice"/>
+                <circle cx="350" cy="105" r="11" data-component="vertex" tabindex="0" role="button" aria-label="Vértice"/>
+                <circle cx="215" cy="150" r="11" data-component="vertex" tabindex="0" role="button" aria-label="Vértice"/>
+              </g>
+            </svg>
+            <div class="mesh-diagram-caption">CUBO · MALLA POLIGONAL</div>
+          </div>
+          <div class="mesh-game-progress"><span id="meshGameProgress">0 / 3 componentes identificados</span><button type="button" class="lab-reset" id="resetMeshGame">Reiniciar reto ↻</button></div>
+        </div>
+        <div class="activity-feedback" id="meshGameFeedback" aria-live="polite"></div>
+      </article>
+
+      <article class="activity-card visual-activity-card">
+        <div class="activity-head"><span class="activity-number">RETO 08</span><span class="activity-level">CONSTRUIR · MODELADO PASO A PASO</span></div>
+        <h3>Construye una pequeña plataforma 3D</h3>
+        <p>Completa los pasos en orden para transformar una forma sencilla. Observa cómo se construye el modelo.</p>
+        <div class="build-game">
+          <div class="build-preview">
+            <svg class="build-model stage-0" id="buildObject" viewBox="0 0 360 250" role="img" aria-label="Modelo de una plataforma que se construye por etapas">
+              <!-- Plano inicial -->
+              <polygon class="model-plane" points="180,35 310,92 180,150 50,92" />
+              <!-- Grosor de la plataforma -->
+              <polygon class="model-front" points="50,92 180,150 180,172 50,114" />
+              <polygon class="model-side" points="180,150 310,92 310,114 180,172" />
+              <!-- Patas -->
+              <polygon class="model-leg leg-a" points="170,43 190,34 190,112 170,121" />
+              <polygon class="model-leg leg-b" points="50,99 70,108 70,188 50,179" />
+              <polygon class="model-leg leg-c" points="290,108 310,99 310,179 290,188" />
+              <polygon class="model-leg leg-d" points="170,155 190,146 190,226 170,235" />
+              <!-- Bordes -->
+              <path class="model-outline" d="M180 35 L310 92 L310 114 L180 172 L50 114 L50 92 Z M50 92 L180 150 L310 92 M180 150 L180 172" />
+            </svg>
+            <span id="buildStageLabel">MODELO INICIAL · PLANO</span>
+          </div>
+          <div class="build-steps">
+            <button type="button" class="build-step" data-build-step="1"><span>01</span><strong>Añadir la base</strong><small>Crear un cubo inicial.</small></button>
+            <button type="button" class="build-step" data-build-step="2"><span>02</span><strong>Dar grosor y altura</strong><small>Escalar la geometría.</small></button>
+            <button type="button" class="build-step" data-build-step="3"><span>03</span><strong>Crear las patas</strong><small>Duplicar y distribuir.</small></button>
+          </div>
+          <div class="build-game-footer"><span id="buildFeedback">Comienza por el paso 01.</span><button type="button" class="lab-reset" id="resetBuildGame">Reiniciar modelo ↻</button></div>
+        </div>
+        <div class="activity-feedback" id="buildGameFeedback" aria-live="polite"></div>
+      </article>
+
+      <div class="progress-strip"><div><span class="demo-label">TU PROGRESO</span><strong id="progressText">0 de 8 actividades completadas</strong></div><div class="progress-track"><span id="progressBar"></span></div></div>
+    </section>
+
+    <section class="section quiz-section" id="cuestionario">
+      <div class="quiz-decoration">?</div>
+      <div class="section-kicker">07 / COMPRUEBA LO QUE APRENDISTE</div>
+      <div class="section-heading"><div><h2>Cuestionario <em>final</em></h2><p class="lead">Pon a prueba tus conocimientos básicos sobre Blender.</p></div><span class="section-index">07</span></div>
+      <div class="quiz-shell" id="quizShell">
+        <div class="quiz-topline"><span>REPASO GENERAL</span><span id="questionCounter">PREGUNTA 01 / 10</span></div>
+        <div class="quiz-progress"><span id="quizProgress"></span></div>
+        <div id="quizContent">
+          <h3 id="questionText">Cargando pregunta...</h3>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div class="quiz-controls"><span id="answerNotice">Selecciona una respuesta para continuar.</span><button class="button button-primary" id="nextQuestion" disabled>Siguiente pregunta →</button></div>
+        </div>
+      </div>
+      <div class="quiz-result" id="quizResult" hidden><div class="result-icon">✦</div><span class="demo-label">CUESTIONARIO TERMINADO</span><h3 id="finalScore">0 / 10</h3><p id="finalMessage"></p><button class="button button-primary" id="restartQuiz">Volver a intentarlo ↻</button></div>
+    </section>
+
+    <section class="section results-section" id="resultados">
+      <div class="section-kicker">08 / TU PROGRESO Y RESULTADOS</div>
+      <div class="section-heading"><div><h2>Tu aprendizaje en <em>resumen</em></h2><p class="lead">Revisa tu punto de partida, las actividades prácticas y la evaluación final en un solo lugar.</p></div><span class="section-index">08</span></div>
+      <div class="report-student" id="reportStudent">
+        <div><span class="result-card-label">ESTUDIANTE</span><strong id="reportStudentName">Datos pendientes</strong></div>
+        <div><span class="result-card-label">CURSO</span><strong id="reportStudentCourse">—</strong></div>
+      </div>
+      <div class="results-grid">
+        <article class="result-card"><span class="result-card-label">DIAGNÓSTICO INICIAL</span><strong id="reportDiagnostic">Pendiente</strong><p id="reportDiagnosticText">Completa el diagnóstico para registrar tu nivel inicial.</p></article>
+        <article class="result-card"><span class="result-card-label">ACTIVIDADES PRÁCTICAS</span><strong id="reportActivities">0 / 6</strong><p id="reportActivitiesText">Completa los retos de práctica para registrar tu avance.</p></article>
+        <article class="result-card"><span class="result-card-label">EVALUACIÓN FINAL</span><strong id="reportFinal">Pendiente</strong><p id="reportFinalText">Responde el cuestionario final de 10 preguntas.</p></article>
+      </div>
+      <div class="results-chart">
+        <div class="results-chart-heading"><div><span class="demo-label">VISTA GENERAL</span><h3>Tu progreso visual</h3></div><span class="chart-note">Los indicadores se actualizan al completar cada etapa.</span></div>
+        <div class="chart-row"><span>Diagnóstico</span><div class="chart-track"><i id="chartDiagnostic"></i></div><strong id="chartDiagnosticValue">—</strong></div>
+        <div class="chart-row"><span>Prácticas</span><div class="chart-track"><i id="chartActivities"></i></div><strong id="chartActivitiesValue">0%</strong></div>
+        <div class="chart-row"><span>Evaluación</span><div class="chart-track"><i id="chartFinal"></i></div><strong id="chartFinalValue">—</strong></div>
+      </div>
+      <div class="comparison-panel"><div><span class="demo-label">COMPARA TU PROGRESO</span><h3>Del inicio al resultado final</h3><p id="comparisonText">Cuando completes el diagnóstico y la evaluación final, aquí podrás comparar tus resultados.</p></div><div class="comparison-values"><div><span>INICIAL</span><strong id="comparisonInitial">—</strong></div><span class="comparison-arrow">→</span><div><span>FINAL</span><strong id="comparisonFinal">—</strong></div></div></div>
+      <div class="report-actions"><div><strong>Descarga tu informe de aprendizaje</strong><p>El PDF incluye los resultados registrados, las actividades completadas, la calificación final y recomendaciones.</p></div><button class="button button-primary" id="downloadReport" type="button" disabled>Descargar informe PDF ↓</button></div>
+      <p class="report-note" id="reportNote">El informe estará disponible cuando termines la evaluación final. Puedes realizar el diagnóstico y las actividades antes de ese momento.</p>
+    </section>
+
+    <section class="final-cta"><div><span class="eyebrow">SIGUE EXPLORANDO</span><h2>La creatividad no tiene<br><em>límites en 3D.</em></h2><p>Abre Blender, crea un objeto sencillo y experimenta. Cada proyecto empieza con un primer intento.</p></div><a class="button button-light" href="#inicio">Volver al inicio ↑</a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#inicio"><span class="brand-mark">B</span><span>BLENDER<span class="brand-light">/DESDE CERO</span></span></a><p>Guía educativa para principiantes · Aprende, practica y crea.</p><span>© 2026</span></footer>
+  <!-- Todos los archivos funcionan localmente: no se necesitan módulos ni CDN. -->
+  <script src="lab3d.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
